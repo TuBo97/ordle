@@ -1,0 +1,199 @@
+:root {
+  --bg: #111;
+  --fg: #fff;
+  --tile: #1f1f1f;
+  --border: rgba(255, 255, 255, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Arial, sans-serif;
+}
+
+/* Contenitore principale */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 42px;
+}
+
+/* ====== BOARDS LAYOUT ====== */
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+/* Responsivo */
+@media (max-width: 980px) {
+  .boards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .boards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .boards { grid-template-columns: 1fr; }
+}
+
+/* Card della singola board */
+.board {
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+}
+
+/* Controlli frecce */
+.board-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.board-move {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  cursor: pointer;
+}
+
+.board-move:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Titolo */
+.board-title {
+  font-size: 14px;
+  opacity: 0.85;
+  margin: 0 0 10px;
+  letter-spacing: 0.6px;
+}
+
+/* ====== GRID (15x5) ====== */
+
+.board .grid {
+  display: grid;
+  grid-template-rows: repeat(15, 1fr); /* ROWS = 15 */
+  gap: 8px;
+}
+
+.board .row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+/* Celle: stabili anche vuote */
+.tile {
+  width: 100%;
+  min-height: 34px;         /* evita collasso quando vuota */
+  aspect-ratio: 1 / 1;      /* quadrato */
+  background: var(--tile);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+/* Stati Wordle */
+.tile.ok {
+  background: #2ea043;
+  border-color: rgba(255,255,255,0.25);
+}
+
+.tile.present {
+  background: #d29922;
+  border-color: rgba(255,255,255,0.25);
+}
+
+.tile.no {
+  background: #3a3f62;
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* Un filo più compatto su schermi piccoli */
+@media (max-width: 700px) {
+  .tile {
+    min-height: 30px;
+    font-size: 16px;
+    border-radius: 9px;
+  }
+
+  .board .grid,
+  .board .row {
+    gap: 6px;
+  }
+}
+
+/* ====== MESSAGGI & BOTTONI ====== */
+
+.message {
+  margin-top: 12px;
+  min-height: 22px;
+  color: rgba(255,255,255,0.8);
+}
+
+.newgame {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #666;
+  color: white;
+  cursor: pointer;
+}
+
+/* ====== KEYBOARD ====== */
+
+.keyboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centra le righe */
+  margin-top: 16px;
+}
+
+.krow {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 3px 0;
+}
+
+.key {
+  min-width: 34px;
+  padding: 10px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #2a2a2a;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.key.wide {
+  min-width: 70px;
+}
